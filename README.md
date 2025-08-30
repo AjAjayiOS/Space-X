@@ -1,3 +1,12 @@
+
+
+<img width="1179" height="2556" alt="Simulator Screenshot - iPhone 16 - 2025-08-30 at 17 55 26" src="https://github.com/user-attachments/assets/249d0dc6-803c-4682-ac93-12d2b4ecb657" />
+<img width="1179" height="2556" alt="Simulator Screenshot - iPhone 16 - 2025-08-30 at 17 55 35" src="https://github.com/user-attachments/assets/053f51e5-8a64-4a52-b183-c8a7915f255d" />
+
+<img width="1179" height="2556" alt="Simulator Screenshot - iPhone 16 - 2025-08-30 at 17 55 43" src="https://github.com/user-attachments/assets/792c8ee4-6941-463b-a0ea-b45db2692ed7" />
+
+
+
 This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
 # Getting Started
