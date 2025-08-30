@@ -1,45 +1,39 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { createStackNavigator } from "@react-navigation/stack";
+import LaunchListScreen from "./src/screens/LaunchListScreen";
+import LaunchDetailsScreen from "./src/screens/LaunchDetailsScreen";
+import LaunchMapScreen from "./src/screens/LaunchMapScreen";
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+export type RootStackParamList = {
+  LaunchList: undefined;
+  LaunchDetails: { launchId: string };
+  LaunchMap: { launchpadId: string };
+};
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+const Stack = createStackNavigator<RootStackParamList>();
 
+export default function App() {
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="LaunchList">
+        <Stack.Screen
+          name="LaunchList"
+          component={LaunchListScreen}
+          options={{ title: "SpaceX Launches" }}
+        />
+        <Stack.Screen
+          name="LaunchDetails"
+          component={LaunchDetailsScreen}
+          options={{ title: "Launch Details" }}
+        />
+        <Stack.Screen
+          name="LaunchMap"
+          component={LaunchMapScreen}
+          options={{ title: "Launchpad Location" }}
+        />
+
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
